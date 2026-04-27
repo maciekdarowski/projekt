@@ -1,0 +1,48 @@
+﻿<Window x:Class="app.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Expense Tracker" Height="550" Width="850">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal">
+            <TextBlock Text="Budżet miesięczny:" VerticalAlignment="Center"/>
+            <TextBox x:Name="BudgetBox" Width="120" Margin="5"/>
+            <Button Content="Ustaw" Margin="5" Click="SetBudget_Click"/>
+            <TextBlock x:Name="BudgetInfo" Margin="10,0"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,10">
+            <TextBlock Text="Nazwa:" VerticalAlignment="Center"/>
+            <TextBox x:Name="NameBox" Width="150" Margin="5"/>
+
+            <TextBlock Text="Kwota:" VerticalAlignment="Center"/>
+            <TextBox x:Name="AmountBox" Width="100" Margin="5"/>
+
+            <TextBlock Text="Data:" VerticalAlignment="Center"/>
+            <DatePicker x:Name="DatePicker" Width="150" Margin="5"/>
+
+            <Button Content="Dodaj" Width="100" Margin="5" Click="Add_Click"/>
+            <Button Content="Usuń zaznaczony" Width="150" Margin="5" Click="Delete_Click"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal">
+            <TextBlock Text="Filtr (nazwa):" VerticalAlignment="Center"/>
+            <TextBox x:Name="FilterBox" Width="150" Margin="5" TextChanged="Filter_Changed"/>
+        </StackPanel>
+
+        <DataGrid x:Name="Grid" Grid.Row="3" AutoGenerateColumns="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Nazwa" Binding="{Binding Name}" Width="*"/>
+                <DataGridTextColumn Header="Kwota" Binding="{Binding Amount}" Width="*"/>
+                <DataGridTextColumn Header="Data" Binding="{Binding Date}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>
